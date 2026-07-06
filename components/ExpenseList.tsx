@@ -19,7 +19,7 @@ export default function ExpenseList({ expenses, onDelete }: Props) {
 
   return (
     <div className="table-shell">
-      <table className="w-full text-left text-sm">
+      <table className="w-full min-w-160 text-left text-sm">
         <thead className="bg-base-elevated/80 text-ink-faint">
           <tr>
             <th className="px-4 py-3 font-medium">Fecha</th>

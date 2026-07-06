@@ -43,10 +43,10 @@ function Ventas() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div
-            className="flex h-10 w-10 items-center justify-center rounded-xl"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
             style={{ background: "rgba(45, 217, 168, 0.12)" }}
           >
             <TrendingUp className="h-5 w-5" style={{ color: "var(--color-aura)" }} strokeWidth={2.25} />

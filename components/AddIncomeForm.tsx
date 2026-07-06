@@ -45,7 +45,7 @@ export default function AddIncomeForm({ clients, onAdded }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="surface-card flex flex-wrap items-end gap-3 p-4">
-      <div className="min-w-40 flex-1">
+      <div className="w-full sm:min-w-40 sm:flex-1">
         <label className="field-label">Descripción</label>
         <input
           value={description}
@@ -54,7 +54,7 @@ export default function AddIncomeForm({ clients, onAdded }: Props) {
           className="field-input"
         />
       </div>
-      <div className="w-32">
+      <div className="w-full sm:w-32">
         <label className="field-label">Monto</label>
         <input
           type="number"
@@ -65,7 +65,7 @@ export default function AddIncomeForm({ clients, onAdded }: Props) {
           className="field-input"
         />
       </div>
-      <div className="w-40">
+      <div className="w-full sm:w-40">
         <label className="field-label">Fecha</label>
         <input
           type="date"
@@ -74,7 +74,7 @@ export default function AddIncomeForm({ clients, onAdded }: Props) {
           className="field-input"
         />
       </div>
-      <div className="w-44">
+      <div className="w-full sm:w-44">
         <label className="field-label">Cliente (opcional)</label>
         <select
           value={clientId}
@@ -89,7 +89,7 @@ export default function AddIncomeForm({ clients, onAdded }: Props) {
           ))}
         </select>
       </div>
-      <button type="submit" disabled={submitting} className="btn-primary">
+      <button type="submit" disabled={submitting} className="btn-primary w-full sm:w-auto">
         <Plus className="h-4 w-4" strokeWidth={2.5} />
         Agregar
       </button>

@@ -25,6 +25,7 @@
 html,
 body {
   height: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -179,7 +180,7 @@ body {
   }
 
   .table-shell {
-    @apply overflow-hidden rounded-2xl border border-border-subtle;
+    @apply overflow-x-auto rounded-2xl border border-border-subtle;
   }
 
   .table-row {

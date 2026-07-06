@@ -29,11 +29,11 @@ export default function ClientForm({ onAdded }: { onAdded: () => void }) {
 
   return (
     <form onSubmit={handleSubmit} className="surface-card flex flex-wrap items-end gap-3 p-4">
-      <div className="min-w-40 flex-1">
+      <div className="w-full sm:min-w-40 sm:flex-1">
         <label className="field-label">Nombre del cliente</label>
         <input value={name} onChange={(e) => setName(e.target.value)} className="field-input" />
       </div>
-      <div className="w-36">
+      <div className="w-full sm:w-36">
         <label className="field-label">Cuota mensual</label>
         <input
           type="number"
@@ -44,11 +44,11 @@ export default function ClientForm({ onAdded }: { onAdded: () => void }) {
           className="field-input"
         />
       </div>
-      <div className="min-w-40 flex-1">
+      <div className="w-full sm:min-w-40 sm:flex-1">
         <label className="field-label">Notas (opcional)</label>
         <input value={notes} onChange={(e) => setNotes(e.target.value)} className="field-input" />
       </div>
-      <button type="submit" disabled={submitting} className="btn-primary">
+      <button type="submit" disabled={submitting} className="btn-primary w-full sm:w-auto">
         <Plus className="h-4 w-4" strokeWidth={2.5} />
         Agregar cliente
       </button>
