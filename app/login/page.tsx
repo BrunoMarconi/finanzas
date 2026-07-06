@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Sparkles } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 
 export default function LoginPage() {
@@ -41,15 +40,10 @@ export default function LoginPage() {
   return (
     <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
       <div className="surface-card animate-scale-in w-full max-w-sm p-8">
-        <div className="mb-6 flex items-center gap-2.5">
-          <div
-            className="flex h-10 w-10 items-center justify-center rounded-xl"
-            style={{ background: "linear-gradient(135deg, var(--color-aura), var(--color-aura-2))" }}
-          >
-            <Sparkles className="h-5 w-5 text-base" strokeWidth={2.5} />
-          </div>
+        <div className="mb-6 flex items-center gap-3">
+          <div className="brand-mark h-10 w-10 text-xl">M</div>
           <div>
-            <h1 className="text-lg font-semibold leading-tight text-ink">Mis Finanzas</h1>
+            <h1 className="font-serif text-xl leading-tight text-ink">Mis Finanzas</h1>
             <p className="text-xs text-ink-faint">
               {mode === "login" ? "Iniciá sesión para continuar" : "Creá tu cuenta"}
             </p>

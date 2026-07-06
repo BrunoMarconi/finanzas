@@ -23,45 +23,35 @@ export default function MonthlyChart({ data }: { data: MonthlyDataPoint[] }) {
       <div className="h-full min-w-140">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data}>
-            <defs>
-              <linearGradient id="fillIngresos" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2dd9a8" stopOpacity={1} />
-                <stop offset="100%" stopColor="#22d3ee" stopOpacity={0.7} />
-              </linearGradient>
-              <linearGradient id="fillGastos" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#fb7185" stopOpacity={1} />
-                <stop offset="100%" stopColor="#f43f5e" stopOpacity={0.7} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,250,240,0.07)" vertical={false} />
             <XAxis
               dataKey="month"
-              stroke="#5c6680"
-              tick={{ fill: "#9aa4bd" }}
+              stroke="#6c6153"
+              tick={{ fill: "#a89c8b" }}
               fontSize={12}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              stroke="#5c6680"
-              tick={{ fill: "#9aa4bd" }}
+              stroke="#6c6153"
+              tick={{ fill: "#a89c8b" }}
               fontSize={12}
               axisLine={false}
               tickLine={false}
             />
             <Tooltip
-              cursor={{ fill: "rgba(255,255,255,0.04)" }}
+              cursor={{ fill: "rgba(255,250,240,0.04)" }}
               contentStyle={{
-                background: "#0b0f1c",
-                border: "1px solid rgba(255,255,255,0.12)",
-                borderRadius: 12,
-                color: "#f4f6fb",
+                background: "#161310",
+                border: "1px solid rgba(255,250,240,0.12)",
+                borderRadius: 10,
+                color: "#f1ece2",
               }}
-              labelStyle={{ color: "#9aa4bd" }}
+              labelStyle={{ color: "#a89c8b" }}
             />
-            <Legend wrapperStyle={{ color: "#9aa4bd", fontSize: 12 }} />
-            <Bar dataKey="ingresos" name="Ingresos" fill="url(#fillIngresos)" radius={[6, 6, 0, 0]} />
-            <Bar dataKey="gastos" name="Gastos" fill="url(#fillGastos)" radius={[6, 6, 0, 0]} />
+            <Legend wrapperStyle={{ color: "#a89c8b", fontSize: 12 }} />
+            <Bar dataKey="ingresos" name="Ingresos" fill="#c9a35e" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="gastos" name="Gastos" fill="#b1604a" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

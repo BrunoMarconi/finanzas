@@ -42,9 +42,9 @@ export default function SummaryCards({ totalIncome, totalExpenses, pendingMainte
   ];
 
   const toneStyles = {
-    aura: { color: "var(--color-aura)", bg: "rgba(45, 217, 168, 0.12)" },
-    danger: { color: "var(--color-danger)", bg: "rgba(251, 113, 133, 0.12)" },
-    warning: { color: "var(--color-warning)", bg: "rgba(251, 191, 36, 0.12)" },
+    aura: { color: "var(--color-aura)", bg: "rgba(201, 163, 94, 0.12)" },
+    danger: { color: "var(--color-danger)", bg: "rgba(177, 96, 74, 0.12)" },
+    warning: { color: "var(--color-warning)", bg: "rgba(192, 138, 62, 0.12)" },
   };
 
   return (

@@ -3,14 +3,16 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   orderBy,
   query,
+  setDoc,
   updateDoc,
   where,
 } from "firebase/firestore";
 import { db } from "./firebase";
-import type { Client, Expense, Income, IncomeType } from "./types";
+import type { BudgetAdjustment, BudgetCategory, Client, Expense, Income, IncomeType } from "./types";
 
 const clientsCol = collection(db, "clients");
 const incomeCol = collection(db, "income");
@@ -75,4 +77,28 @@ export async function addExpense(data: Omit<Expense, "id" | "createdAt">) {
 
 export async function deleteExpense(id: string) {
   await deleteDoc(doc(db, "expenses", id));
+}
+
+// ---------- Budget adjustments ----------
+
+export async function getBudgetAdjustment(monthRef: string): Promise<BudgetAdjustment> {
+  const snap = await getDoc(doc(db, "budgetAdjustments", monthRef));
+  const data = snap.data();
+  return {
+    monthRef,
+    savings: data?.savings ?? 0,
+    investment: data?.investment ?? 0,
+    spending: data?.spending ?? 0,
+  };
+}
+
+export async function adjustBudgetCategory(
+  monthRef: string,
+  category: BudgetCategory,
+  delta: number
+) {
+  const ref = doc(db, "budgetAdjustments", monthRef);
+  const snap = await getDoc(ref);
+  const current = snap.data()?.[category] ?? 0;
+  await setDoc(ref, { monthRef, [category]: current + delta }, { merge: true });
 }

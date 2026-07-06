@@ -36,3 +36,18 @@ export const EXPENSE_CATEGORIES = [
   "Publicidad",
   "Otro",
 ] as const;
+
+export interface BudgetAdjustment {
+  monthRef: string;
+  savings: number;
+  investment: number;
+  spending: number;
+}
+
+export const BUDGET_SPLIT = {
+  investment: 0.5,
+  savings: 0.3,
+  spending: 0.2,
+} as const;
+
+export type BudgetCategory = keyof typeof BUDGET_SPLIT;

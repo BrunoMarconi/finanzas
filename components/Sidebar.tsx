@@ -10,7 +10,6 @@ import {
   Users,
   Receipt,
   LogOut,
-  Sparkles,
   Menu,
   X,
 } from "lucide-react";
@@ -37,13 +36,8 @@ export default function Sidebar() {
     <>
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border-subtle bg-base-elevated/80 px-4 py-3 backdrop-blur-xl lg:hidden">
         <div className="flex items-center gap-2.5">
-          <div
-            className="flex h-8 w-8 items-center justify-center rounded-lg"
-            style={{ background: "linear-gradient(135deg, var(--color-aura), var(--color-aura-2))" }}
-          >
-            <Sparkles className="h-4 w-4 text-base" strokeWidth={2.5} />
-          </div>
-          <span className="text-sm font-semibold text-ink">Mis Finanzas</span>
+          <div className="brand-mark h-8 w-8 text-sm">M</div>
+          <span className="font-serif text-[15px] tracking-wide text-ink">Mis Finanzas</span>
         </div>
         <button
           onClick={() => setOpen(true)}
@@ -70,16 +64,11 @@ export default function Sidebar() {
         <div>
           <div className="mb-8 flex items-center justify-between px-1">
             <div className="flex items-center gap-2.5">
-              <div
-                className="flex h-9 w-9 items-center justify-center rounded-xl"
-                style={{
-                  background: "linear-gradient(135deg, var(--color-aura), var(--color-aura-2))",
-                }}
-              >
-                <Sparkles className="h-5 w-5 text-base" strokeWidth={2.5} />
-              </div>
+              <div className="brand-mark">M</div>
               <div>
-                <h1 className="text-sm font-semibold leading-tight text-ink">Mis Finanzas</h1>
+                <h1 className="font-serif text-[15px] leading-tight tracking-wide text-ink">
+                  Mis Finanzas
+                </h1>
                 <p className="text-[11px] text-ink-faint">Panel de control</p>
               </div>
             </div>

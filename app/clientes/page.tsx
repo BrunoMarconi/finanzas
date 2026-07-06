@@ -49,12 +49,12 @@ function Clientes() {
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-3">
         <div
-          className="flex h-10 w-10 items-center justify-center rounded-xl"
-          style={{ background: "rgba(167, 139, 250, 0.14)" }}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+          style={{ background: "rgba(147, 103, 122, 0.14)" }}
         >
-          <Users className="h-5 w-5" style={{ color: "var(--color-violet)" }} strokeWidth={2.25} />
+          <Users className="h-5 w-5" style={{ color: "var(--color-plum)" }} strokeWidth={2.25} />
         </div>
-        <h2 className="text-xl font-semibold tracking-tight text-ink">Clientes</h2>
+        <h2 className="font-serif text-2xl text-ink">Clientes</h2>
       </div>
       <ClientForm onAdded={load} />
       {loading ? (

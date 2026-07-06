@@ -93,12 +93,12 @@ function Mantenimientos() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-            style={{ background: "rgba(45, 217, 168, 0.12)" }}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+            style={{ background: "rgba(201, 163, 94, 0.12)" }}
           >
             <RefreshCcw className="h-5 w-5" style={{ color: "var(--color-aura)" }} strokeWidth={2.25} />
           </div>
-          <h2 className="text-xl font-semibold tracking-tight text-ink">Mantenimientos</h2>
+          <h2 className="font-serif text-2xl text-ink">Mantenimientos</h2>
         </div>
         <MonthPicker monthRef={monthRef} onChange={setMonthRef} />
       </div>

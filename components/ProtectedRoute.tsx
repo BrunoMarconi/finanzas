@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Sparkles } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 
 export default function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -18,14 +17,7 @@ export default function ProtectedRoute({ children }: { children: React.ReactNode
   if (loading || !user) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="flex flex-col items-center gap-3 text-ink-muted">
-          <Sparkles
-            className="h-6 w-6 animate-pulse"
-            style={{ color: "var(--color-aura)" }}
-            strokeWidth={2}
-          />
-          <p className="text-sm">Cargando...</p>
-        </div>
+        <p className="animate-pulse font-serif italic text-ink-muted">Cargando…</p>
       </div>
     );
   }

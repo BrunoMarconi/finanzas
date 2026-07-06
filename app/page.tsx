@@ -5,6 +5,7 @@ import { LayoutDashboard } from "lucide-react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import MonthPicker from "@/components/MonthPicker";
 import SummaryCards from "@/components/SummaryCards";
+import BudgetCards from "@/components/BudgetCards";
 import MonthlyChart, { type MonthlyDataPoint } from "@/components/MonthlyChart";
 import { currentMonthRef, formatMonthLabel, lastNMonths } from "@/lib/date-utils";
 import { getAllExpenses, getAllIncome, getClients } from "@/lib/firestore";
@@ -51,6 +52,7 @@ function Dashboard() {
 
   const totalIncome = monthIncome.reduce((sum, i) => sum + i.amount, 0);
   const totalExpenses = monthExpenses.reduce((sum, e) => sum + e.amount, 0);
+  const netAmount = totalIncome - totalExpenses;
 
   const pendingMaintenance = useMemo(() => {
     const activeClients = clients.filter((c) => c.active);
@@ -78,8 +80,8 @@ function Dashboard() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-            style={{ background: "rgba(45, 217, 168, 0.12)" }}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+            style={{ background: "rgba(201, 163, 94, 0.12)" }}
           >
             <LayoutDashboard
               className="h-5 w-5"
@@ -87,7 +89,7 @@ function Dashboard() {
               strokeWidth={2.25}
             />
           </div>
-          <h2 className="text-xl font-semibold tracking-tight text-ink">Dashboard</h2>
+          <h2 className="font-serif text-2xl text-ink">Dashboard</h2>
         </div>
         <MonthPicker monthRef={monthRef} onChange={setMonthRef} />
       </div>
@@ -99,6 +101,12 @@ function Dashboard() {
       <div>
         <h3 className="mb-3 text-sm font-medium text-ink-muted">Últimos 12 meses</h3>
         <MonthlyChart data={chartData} />
+      </div>
+      <div>
+        <h3 className="mb-3 text-sm font-medium text-ink-muted">
+          Presupuesto del mes sobre el neto (50% inversión · 30% ahorro · 20% gasto libre)
+        </h3>
+        <BudgetCards monthRef={monthRef} netAmount={netAmount} />
       </div>
     </div>
   );

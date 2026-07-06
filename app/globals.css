@@ -3,23 +3,24 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-fraunces);
 
-  --color-base: #05070d;
-  --color-base-elevated: #0b0f1c;
-  --color-surface: rgba(255, 255, 255, 0.045);
-  --color-surface-hover: rgba(255, 255, 255, 0.075);
-  --color-border-subtle: rgba(255, 255, 255, 0.09);
-  --color-border-strong: rgba(255, 255, 255, 0.18);
+  --color-base: #0c0a08;
+  --color-base-elevated: #161310;
+  --color-surface: rgba(255, 250, 240, 0.035);
+  --color-surface-hover: rgba(255, 250, 240, 0.065);
+  --color-border-subtle: rgba(255, 250, 240, 0.09);
+  --color-border-strong: rgba(255, 250, 240, 0.18);
 
-  --color-ink: #f4f6fb;
-  --color-ink-muted: #9aa4bd;
-  --color-ink-faint: #5c6680;
+  --color-ink: #f1ece2;
+  --color-ink-muted: #a89c8b;
+  --color-ink-faint: #6c6153;
 
-  --color-aura: #2dd9a8;
-  --color-aura-2: #22d3ee;
-  --color-violet: #a78bfa;
-  --color-danger: #fb7185;
-  --color-warning: #fbbf24;
+  --color-aura: #c9a35e;
+  --color-aura-2: #a2823f;
+  --color-plum: #93677a;
+  --color-danger: #b1604a;
+  --color-warning: #c08a3e;
 }
 
 html,
@@ -33,81 +34,22 @@ body {
   color: var(--color-ink);
 }
 
-.aura-backdrop {
+.app-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
-  background-color: var(--color-base);
-}
-
-.aura-backdrop::before,
-.aura-backdrop::after {
-  content: "";
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(120px);
-  opacity: 0.22;
-}
-
-.aura-backdrop::before {
-  top: -12rem;
-  left: -8rem;
-  width: 36rem;
-  height: 36rem;
-  background: radial-gradient(circle, var(--color-aura), transparent 70%);
-  animation: aura-drift-a 22s ease-in-out infinite alternate;
-}
-
-.aura-backdrop::after {
-  bottom: -14rem;
-  right: -10rem;
-  width: 40rem;
-  height: 40rem;
-  background: radial-gradient(circle, var(--color-violet), transparent 70%);
-  opacity: 0.16;
-  animation: aura-drift-b 26s ease-in-out infinite alternate;
-}
-
-@keyframes aura-drift-a {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(3rem, 2rem) scale(1.08);
-  }
-}
-
-@keyframes aura-drift-b {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(-2.5rem, -3rem) scale(1.1);
-  }
+  background:
+    radial-gradient(ellipse 120% 55% at 50% -12%, rgba(201, 163, 94, 0.08), transparent 60%),
+    var(--color-base);
 }
 
 @layer components {
   .surface-card {
-    position: relative;
-    border-radius: 20px;
+    border-radius: 14px;
     border: 1px solid var(--color-border-subtle);
     background: var(--color-surface);
-    backdrop-filter: blur(20px);
-  }
-
-  .surface-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), transparent 40%);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   }
 
   .field-label {
@@ -115,37 +57,23 @@ body {
   }
 
   .field-input {
-    @apply w-full rounded-xl border border-border-subtle bg-base-elevated px-3 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-aura/60 focus:ring-2 focus:ring-aura/20;
+    @apply w-full rounded-lg border border-border-subtle bg-base-elevated px-3 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-aura/60 focus:ring-2 focus:ring-aura/15;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-base transition-all duration-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
-    background: linear-gradient(135deg, var(--color-aura), var(--color-aura-2));
-    box-shadow: 0 8px 24px -8px rgba(45, 217, 168, 0.5);
-  }
-
-  .btn-primary:hover:not(:disabled) {
-    box-shadow: 0 10px 32px -6px rgba(45, 217, 168, 0.65);
-    transform: translateY(-1px);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-aura px-4 py-2.5 text-sm font-semibold text-base transition-all duration-200 hover:bg-aura-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-base transition-all duration-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
-    background: linear-gradient(135deg, #fb7185, #f43f5e);
-    box-shadow: 0 8px 24px -8px rgba(251, 113, 133, 0.5);
-  }
-
-  .btn-danger:hover:not(:disabled) {
-    box-shadow: 0 10px 32px -6px rgba(251, 113, 133, 0.65);
-    transform: translateY(-1px);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-danger px-4 py-2.5 text-sm font-semibold text-ink transition-all duration-200 hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border-subtle bg-transparent px-3 py-2 text-sm font-medium text-ink-muted transition-all duration-200 active:scale-[0.97] hover:border-border-strong hover:bg-surface-hover hover:text-ink;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border-subtle bg-transparent px-3 py-2 text-sm font-medium text-ink-muted transition-all duration-200 active:scale-[0.97] hover:border-border-strong hover:bg-surface-hover hover:text-ink;
   }
 
   .icon-action {
-    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-ink-faint transition-all duration-200 active:scale-90 hover:bg-danger/10 hover:text-danger;
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-md text-ink-faint transition-all duration-200 active:scale-90 hover:bg-danger/10 hover:text-danger;
   }
 
   .badge {
@@ -153,12 +81,11 @@ body {
   }
 
   .nav-link {
-    @apply relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-muted transition-all duration-200 hover:bg-surface-hover hover:text-ink active:scale-[0.98];
+    @apply relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted transition-all duration-200 hover:bg-surface-hover hover:text-ink active:scale-[0.98];
   }
 
   .nav-link-active {
-    @apply text-ink;
-    background: linear-gradient(135deg, rgba(45, 217, 168, 0.16), rgba(34, 211, 238, 0.08));
+    @apply bg-aura/10 text-ink;
   }
 
   .nav-link-active::before {
@@ -167,24 +94,27 @@ body {
     left: -2px;
     top: 20%;
     height: 60%;
-    width: 3px;
+    width: 2px;
     border-radius: 9999px;
-    background: linear-gradient(var(--color-aura), var(--color-aura-2));
-  }
-
-  .gradient-text {
-    background: linear-gradient(135deg, var(--color-aura), var(--color-aura-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    background: var(--color-aura);
   }
 
   .table-shell {
-    @apply overflow-x-auto rounded-2xl border border-border-subtle;
+    @apply overflow-x-auto rounded-xl border border-border-subtle;
   }
 
   .table-row {
     @apply border-t border-border-subtle transition-colors hover:bg-surface-hover;
+  }
+
+  .brand-mark {
+    @apply flex shrink-0 items-center justify-center rounded-lg border text-lg leading-none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-color: var(--color-aura);
+    color: var(--color-aura);
+    font-family: var(--font-serif);
+    font-style: italic;
   }
 }
 
@@ -235,7 +165,7 @@ body {
 @keyframes scale-in {
   from {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
   to {
     opacity: 1;
